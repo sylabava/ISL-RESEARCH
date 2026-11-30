@@ -1,0 +1,13 @@
+Group,Goal,Split,CNN,Transformer,Pair,Fusion,N,K,Test_Mean,Test_Std,Test_CI95,N_Episodes,Learned_w_CNN,Source
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,2,1,99.27,3.13,0.6,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,2,5,99.71,1.47,0.28,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,2,10,99.78,0.95,0.18,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,2,20,99.81,1.02,0.19,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,3,1,98.86,3.54,0.68,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,3,5,99.47,1.91,0.37,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,3,10,99.79,1.17,0.22,105,0.457,fresh_train
+CS_23w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,3,20,99.66,1.5,0.29,105,0.457,fresh_train
+CS_5w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,5,1,97.03,4.41,0.84,105,0.4544,fresh_train
+CS_5w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,5,5,99.3,1.65,0.32,105,0.4544,fresh_train
+CS_5w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,5,10,99.45,1.29,0.25,105,0.4544,fresh_train
+CS_5w,cross_signer,20cls_U6,conv4,vit_b_16,conv4+vit_b_16,score,5,20,99.67,1.03,0.2,105,0.4544,fresh_train

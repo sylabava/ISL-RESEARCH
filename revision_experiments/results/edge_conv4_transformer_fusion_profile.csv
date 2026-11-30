@@ -1,0 +1,7 @@
+Pair,Fusion,Params_M,GFLOPs,CPU_ms,CPU_FPS,GPU_ms,GPU_FPS
+conv4+isl_mobile_hybrid,score,0.621,0.234,8.4,119.0,10.34,96.7
+conv4+isl_mobile_hybrid,gated,0.683,0.234,10.46,95.6,13.94,71.7
+conv4+isl_mobile_hybrid,concat,0.683,0.234,12.94,77.3,9.7,103.1
+conv4+isl_liteformer,score,1.431,0.384,13.26,75.4,9.35,107.0
+conv4+isl_liteformer,gated,1.498,0.384,11.7,85.4,9.38,106.7
+conv4+isl_liteformer,concat,1.498,0.384,12.02,83.2,8.17,122.5
