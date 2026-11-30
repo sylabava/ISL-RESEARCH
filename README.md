@@ -54,6 +54,7 @@ ISL-RESEARCH/
     ├── run_simultaneous_cross_enrollment_all5.py      # All-5-model cross-enrollment paired evaluation
     ├── run_jei_standard_upgrades.py                   # Component ablation, w-sweep, F1, Grad-CAM/Rollout, t-SNE
     ├── run_uniform_multiseed_tables46.py              # Uniform 3-seed ProtoNet/FOMAML/ProtoMAML tables & K-shot
+    ├── run_cross_signer_5way_metalearners.py          # Cross-Signer 5-way (K={1,5,10,20}) all meta-learners + ViT/Fusion
     ├── run_reviewer_major_revision_experiments.py     # dHash cluster-disjoint, 2x2 pretraining control, R18-224, d_z
     ├── profile_complexity_latency.py                  # Params, GFLOPs/GMACs, CPU/GPU forward-pass latency & FPS
     ├── generate_jei_vol35_figures.py                  # 300-DPI grayscale-safe publication figure generator
@@ -82,7 +83,8 @@ ISL-RESEARCH/
         ├── jei_component_ablation_episodes.csv        # 150 paired episodes per component ablation variant
         ├── jei_weight_sensitivity_sweep.csv           # Dense w in [0, 1] sensitivity sweep
         ├── jei_per_class_f1.json                      # Per-class Precision, Recall, F1 & Macro-F1 (96.52%)
-        ├── jei_table4_cross_signer_multiseed.csv      # Uniform 3-seed Cross-Signer meta-learner grid
+        ├── jei_table4_cross_signer_multiseed.csv      # Uniform 3-seed Cross-Signer 2/3-way meta-learner grid
+        ├── jei_cross_signer_5way_all_metalearners.csv # Uniform 3-seed Cross-Signer 5-way (K={1,5,10,20}) all meta-learners + ViT/Fusion
         ├── jei_table6_protonet_unseen_multiseed.csv   # Uniform 3-seed Unseen-Class ProtoNet grid
         ├── jei_unified_vit_vs_resnet12_3way_kshot.csv # Unified L2-normalized K-shot scaling curve
         ├── reviewer_dhash_cluster_disjoint.csv        # 64-bit dHash cluster-disjoint stress test results

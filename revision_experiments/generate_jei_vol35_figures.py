@@ -207,9 +207,9 @@ def make_fig1_architecture():
 def make_fig2_fusion_modules():
     fig, axes = plt.subplots(1, 3, figsize=(13.0, 4.3), dpi=300)
     titles = [
-        "(a) Concatenation Fusion (+0.50 M Params)",
-        "(b) Gated Feature Fusion (+0.50 M Params)",
-        "(c) Weighted Score Fusion (+2 Scalars, Proposed)",
+        "(a) Concatenation Fusion",
+        "(b) Gated Feature Fusion",
+        "(c) Weighted Score Fusion (Proposed)",
     ]
 
     for idx, (ax, title) in enumerate(zip(axes, titles)):
