@@ -1,0 +1,12 @@
+{
+  "ISL_Unseen_U6": {
+    "center_3x3_G_cnn_mean": 0.6836,
+    "border_ring_G_cnn_mean": 0.6106,
+    "center_minus_border": 0.0729
+  },
+  "ASL_Unseen_E": {
+    "center_3x3_G_cnn_mean": 0.736,
+    "border_ring_G_cnn_mean": 0.5755,
+    "center_minus_border": 0.1605
+  }
+}

@@ -188,5 +188,41 @@ python revision_experiments/profile_complexity_latency.py
 
 ---
 
-## 6. Contact & Citation
+## 6. Release `v4.0-q1-duogen-stag-cross-language` — Cross-Language Q1 Experimental Suite (3,470 Verified Cells)
+
+Extending our SPIE JEI `v3.0`/`v3.1` benchmark, release **`v4.0-q1-duogen-stag-cross-language`** adds a comprehensive dual-language few-shot study spanning **Mendeley ISL Real-Life Words V2** (18,000 full-scene RGB images, 20 words, 6 signers) and **ASL Finger Spelling Dataset A** (Pugeault & Bowden; 65,774 RGB hand crops deterministically strided to 18,000 frames, 24 static letters, 5 signers, verified 0 MD5 overlap) across $N \in \{2, 3, 5\} \times K \in \{1, 5, 10, 20\}$ and 3 seeds (`{42, 100, 2024}`):
+
+- **Master Merged Analysis Report:** [`reports/Q1_Master_Complete_Experiments_and_Tables_Report.docx`](reports/Q1_Master_Complete_Experiments_and_Tables_Report.docx) (19-page Landscape A4 report containing all 19 formatted tables across 3,470 verified Mean ± Std cells, Holm–Bonferroni & Wilcoxon significance tests, and both 300-DPI figures).
+- **Table 1 — CNN Backbones Alone (ISL, 240 cells):** `Conv4` (`87.15%`, 0.11 M) > `ResNet-12` (`84.34%`, 12.4 M) > `ResNet-18` (`78.73%`) > `ResNet-34` (`75.45%`) (*Inverse-Depth CNN Law*).
+- **Table 2 — All 8 Vision Transformers Alone (ISL, 480 cells):** 5 ImageNet-1K pretrained (`ViT-B/16` `92.23%`, `Swin-T` `89.37%`, `ViT-B/32` `89.13%`, `MaxViT-T` `87.65%`, `SwinV2-T` `86.46%`) and 3 scratch/edge (`ISLLiteFormer` `82.02%`, `ISLMobileHybrid` `80.18%`, `ViT-Tiny Scratch` `51.97%`).
+- **Table 3 — `Conv4` × All 8 Vision Transformers × 3 Fusion Mechanisms (ISL, 1,440 cells):** Establishes the **8-for-8 Pretraining-Symmetry Fusion Law** — *Weighted Score Fusion* wins 5/5 ImageNet-1K pairs (`Conv4 + ViT-B/16 Score = 93.38%`, #1 overall on ISL; `+7.27 pp` on `5w-10s U6→U5` over standalone `ViT-B/16`), whereas *Gated Fusion* wins 3/3 scratch pairs; `Conv4 + MaxViT-T` yields `0.00 pp` gain due to internal MBConv redundancy.
+- **Table 4 — Matched-Budget (~1.50 M) Edge Gate Design Ablation (ISL, 360 cells + Paired Holm–Bonferroni & Wilcoxon):** Pre-pooling $7\times 7$ spatial token gating (**`DuoGen-STAG`**, `1.497 M`, `247.6 FPS` CPU / `3,309 FPS` GPU) achieves **`88.55%`** 60-cell avg (`+1.42 pp` over paired `Channel_Feature_Gated` `87.13%`, `+5.67 pp` on `3w-10s` UC at $p_{\text{holm}} = 3.61\times 10^{-11}$, `66.82%` on `5w-10s U6→U5` beating 85.8 M `ViT-B/16` `63.82%`), with zero significant regressions after Holm–Bonferroni correction. Prototype-conditioned gating (`PAGF_Pure`) is rigorously falsified under cross-signer enrollment (`-10.37 pp` ISL `U6→U5`, `-12.89 pp` ASL `E→D`).
+- **Table 5 — Cross-Dataset Validation on ASL Dataset A (14 Models, 840 cells):** `ViT-B/16` (`90.73%`), `Swin-T` (`90.63%`), and `Conv4 + Swin-T Score` (`90.61%`) lead the GPU tier; `Conv4 + LiteFormer ChannelGated` (`1.50 M`, `81.61%`) outperforms 8× larger `ResNet-12` (`80.91%`) overall under crop shifts, while `DuoGen-STAG` leads scratch `Unseen Signer` (`94.26%`) and `Unseen Class` (`86.09%`).
+- **Table 6 — Complete 11-Fold Cross-Language LOSO (110 cells):** Across 6-fold MD5-sanitized ISL (`User_1–User_6`) and 5-fold ASL (`A–E`), `DuoGen-STAG` ranks **#1 edge model with lowest cross-signer variance on both datasets** (`95.80 ± 2.77%` ISL; `90.23 ± 3.11%` ASL at `5w-10s`), beating `ChannelGated` on **9/11 folds** and `Conv4` on **10/11 folds**.
+- **300-DPI Analytical Figures:** `revision_experiments/results/fig_cross_dataset_pareto_isl_asl.png` (Dual-Dataset Pareto Frontier) and `revision_experiments/results/fig_stag_spatial_gate_isl_vs_asl.png` (`DuoGen-STAG` $7\times 7$ Spatial Gate Interpretability Heatmaps without mask supervision: ISL Center `0.684` vs. Border `0.611`; ASL Center `0.736` vs. Border `0.576`).
+
+### New Scripts & Data Files in `v4.0`
+```bash
+# Full Table 1 (CNN) & Table 2 (All 8 Transformers) sweeps
+python revision_experiments/complete_tables1_and_2_cnn_vit.py
+python revision_experiments/complete_table2_all_transformers_cs_uc.py
+python revision_experiments/run_simultaneous_all_transformers.py
+
+# Table 3: Conv4 x All 8 Transformers x 3 Fusions (24 models, 1,440 cells)
+python revision_experiments/run_edge_conv4_transformer_fusion.py
+python revision_experiments/run_all_cnn_transformer_fusions_master.py --part part1
+
+# Table 4: Matched-budget (~1.50 M) DuoGen-STAG vs. Channel/Scalar/Prototype/PAGF ablation
+python revision_experiments/run_duogen_pagf_ablation.py
+
+# Table 5 & 6: Cross-Dataset ASL Dataset A validation, 11-fold LOSO, & 300-DPI figures
+python revision_experiments/run_asl_pugeault_q1_validation.py
+python revision_experiments/run_q1_polish_stag_heatmaps_and_loso.py
+python revision_experiments/regenerate_pareto_clean.py
+python revision_experiments/build_q1_master_docx.py
+```
+
+---
+
+## 7. Contact & Citation
 For questions regarding the codebase, dataset splits, or manuscript reproduction, please open an Issue on this repository or contact the corresponding author (`syla@cet.ac.in`).
