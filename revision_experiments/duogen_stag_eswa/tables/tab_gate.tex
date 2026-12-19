@@ -1,0 +1,12 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{ISL} & \multicolumn{2}{c}{ASL} \\
+Gate used at test time & Overall & Cross-signer & Overall & Cross-signer \\
+\midrule
+Spatial mean (same value at every location) & $-1.35$ (0.037) & $-1.09$ & $-6.58$ ($<$0.001) & $-10.44$ \\
+Locations shuffled & $-1.46$ (0.032) & $-1.14$ & $-6.86$ ($<$0.001) & $-10.64$ \\
+Channel mean (one value per location) & $-0.19$ (0.592) & $-0.11$ & $-1.05$ (0.001) & $-1.85$ \\
+$G=1$ (CNN branch only) & $+2.06$ ($<$0.001) & $+4.04$ & $+0.72$ (0.278) & $+2.18$ \\
+$G=0$ (transformer branch only) & $-19.66$ ($<$0.001) & $-20.11$ & $-32.32$ ($<$0.001) & $-34.90$ \\
+\bottomrule
+\end{tabular}

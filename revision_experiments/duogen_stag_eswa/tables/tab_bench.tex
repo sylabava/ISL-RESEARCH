@@ -1,0 +1,24 @@
+\begin{tabular}{@{}lrrrcc@{}}
+\toprule
+Model & Params (M) & GFLOPs & CPU img/s & ISL & ASL \\
+\midrule
+\textbf{DuoGen-STAG} (pre-pooling gate) & 1.50 & 0.39 & 185 & 89.80 $\pm$ 0.72 & 90.05 $\pm$ 1.88 \\
+Post-pooling gate, same projections & 1.50 & 0.39 & 191 & 88.93 $\pm$ 0.63 & 89.01 $\pm$ 1.35 \\
+Channel gating, linear projections & 1.50 & 0.38 & 195 & 89.80 $\pm$ 1.12 & 87.29 $\pm$ 2.40 \\
+Pre-pooling, no gate (0.5/0.5) & 1.46 & 0.39 & 194 & 88.59 $\pm$ 0.71 & 86.67 $\pm$ 2.37 \\
+Pre-pooling gate, one channel & 1.46 & 0.39 & 184 & 89.47 $\pm$ 0.81 & 89.06 $\pm$ 2.43 \\
+Pre-pooling gate, $5\times5$ grid & 1.50 & 0.39 & 189 & 88.90 $\pm$ 0.72 & 86.87 $\pm$ 2.08 \\
+\midrule
+Score fusion & 1.43 & 0.38 & 185 & 87.81 $\pm$ 1.07 & 84.45 $\pm$ 2.25 \\
+\midrule
+Conv4 & 0.11 & 0.19 & 521 & 86.97 $\pm$ 1.76 & 86.96 $\pm$ 1.33 \\
+SignLiteFormer & 1.32 & 0.19 & 319 & 84.39 $\pm$ 1.87 & 85.17 $\pm$ 1.72 \\
+ViT-Tiny, no conv.\ stem & 1.94 & 0.19 & 1052 & 64.42 $\pm$ 8.90 & 65.93 $\pm$ 5.78 \\
+ResNet-12 & 12.42 & 7.02 & 35 & 89.05 $\pm$ 1.12 & 93.85 $\pm$ 0.89 \\
+ResNet-18 & 11.18 & 0.59 & 119 & 77.17 $\pm$ 2.09 & 86.43 $\pm$ 1.48 \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Large backbones, $224\times224$ input, speed only}} \\
+ViT-B/16 & 85.80 & 33.70 & 18 & -- & -- \\
+Swin-T & 27.52 & 8.98 & 36 & -- & -- \\
+\bottomrule
+\end{tabular}

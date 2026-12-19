@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{ISL} & \multicolumn{2}{c}{ASL} \\
+Fusion & Overall & Seeds & Overall & Seeds \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{\texttt{Conv4} + ViT-Tiny}} \\
+Pre-pooling gate & 90.43 $\pm$ 0.88 & 5 & 91.08 $\pm$ 1.11 & 5 \\
+Post-pooling gate & 89.61 $\pm$ 0.66 & 5 & 87.40 $\pm$ 2.30 & 5 \\
+Pre-pooling, no gate & 89.41 $\pm$ 0.63 & 5 & 88.90 $\pm$ 2.19 & 5 \\
+Pre-pooling minus post-pooling & $+0.82$ (0.159) & 5 & $+3.68$ (0.047) & 5 \\
+Pre-pooling gate minus no gate & $+1.02$ (0.103) & 5 & $+2.17$ (0.118) & 5 \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{\texttt{ResNet-12} + SignLiteFormer}} \\
+Pre-pooling gate & 87.95 $\pm$ 1.20 & 5 & 93.57 $\pm$ 2.71 & 5 \\
+Post-pooling gate & 88.06 $\pm$ 0.83 & 5 & 91.00 $\pm$ 3.99 & 5 \\
+Pre-pooling, no gate & 86.65 $\pm$ 0.84 & 5 & 88.18 $\pm$ 6.47 & 5 \\
+Pre-pooling minus post-pooling & $-0.10$ (0.864) & 5 & $+2.57$ (0.308) & 5 \\
+Pre-pooling gate minus no gate & $+1.31$ (0.221) & 5 & $+5.39$ (0.164) & 5 \\
+\bottomrule
+\end{tabular}
